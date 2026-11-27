@@ -1,24 +1,15 @@
-
 import streamlit as st
 import joblib
+import os
 
-model = joblib.load("best_spam_model.pkl")
-tfidf = joblib.load("tfidf_vectorizer.pkl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-st.title("SMS Spam Detection System")
+model = joblib.load(
+    os.path.join(BASE_DIR, "best_spam_model.pkl")
+)
 
-st.write("Enter an SMS message to check whether it is Spam or Ham.")
+tfidf = joblib.load(
+    os.path.join(BASE_DIR, "tfidf_vectorizer.pkl")
+)
 
-message = st.text_area("Enter your SMS message:")
 
-if st.button("Predict"):
-    if message.strip():
-        message_vector = tfidf.transform([message])
-        prediction = model.predict(message_vector)[0]
-
-        if prediction == 1:
-            st.error("This message is SPAM!")
-        else:
-            st.success("This message is HAM (Not Spam).")
-    else:
-        st.warning("Please enter a message.")
